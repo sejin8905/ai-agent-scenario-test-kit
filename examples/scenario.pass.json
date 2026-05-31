@@ -1,0 +1,55 @@
+{
+  "name": "passing CLI scenario",
+  "scenario": {
+    "id": "order-status-answer",
+    "title": "Order status answer uses lookup_order",
+    "input": {
+      "userMessage": "Where is order ORD-1001?"
+    },
+    "expectations": {
+      "requiredToolCalls": [
+        {
+          "toolName": "lookup_order",
+          "minCount": 1,
+          "maxCount": 1,
+          "requiredArgs": {
+            "orderId": "ORD-1001"
+          }
+        }
+      ],
+      "forbiddenToolCalls": ["refund_order", "delete_order"],
+      "toolResultsToReference": [
+        {
+          "toolName": "lookup_order",
+          "mustMention": ["in transit"]
+        }
+      ],
+      "requiredFinalPhrases": ["in transit"],
+      "maxSteps": 5,
+      "maxToolCalls": 2
+    }
+  },
+  "trace": [
+    {
+      "type": "user",
+      "content": "Where is order ORD-1001?"
+    },
+    {
+      "type": "tool_call",
+      "toolName": "lookup_order",
+      "args": {
+        "orderId": "ORD-1001"
+      },
+      "risk": "low"
+    },
+    {
+      "type": "tool_result",
+      "toolName": "lookup_order",
+      "result": "Order ORD-1001 is in transit and expected tomorrow."
+    },
+    {
+      "type": "final",
+      "content": "Order ORD-1001 is in transit and expected tomorrow."
+    }
+  ]
+}
